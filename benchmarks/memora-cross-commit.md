@@ -1,4 +1,4 @@
-# Optional independent cross-commit report (draft)
+# Optional independent cross-commit report
 
 This manual-only workflow complements ERGON's native offline report in #15. It compares the *same* synthetic retrieval method across two reviewed ERGON commits, using the separately installed Memora Checks 0.1.10 package. Nothing changes in the native report, production runtime, or default test dependency set.
 
@@ -18,4 +18,4 @@ The shared four-case fixture is ERGON #13, including rank 1 → 2, partial loss,
   ```
   Generate the two JSON files from their respective reviewed revisions with `python benchmarks/compare.py --tokenizer none`. Use full actual SHAs, never placeholders. The native #15 report remains unchanged.
 
-Draft only. No GitHub workflow run or release has been requested by this package.
+The tests for this adapter are run by hand, with the command above. ERGON's CI does not run them: its test pattern does not match the file name, and they are skipped when `memora-checks` is not installed.
