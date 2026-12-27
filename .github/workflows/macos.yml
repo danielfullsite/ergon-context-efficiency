@@ -1,0 +1,67 @@
+name: macOS regression
+# Separate from tests.yml so a missing hosted macOS runner does not report the Linux checks as failed.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: Standard arm64 macOS runner (choose alternate if the queue stalls)
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15]
+  schedule:
+    - cron: '13 11 * * *' # UTC; staggered before daily review
+permissions:
+  contents: read
+concurrency:
+  group: macos-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  test:
+    runs-on: ${{ inputs.macos_runner || 'macos-26' }}
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Set up supported Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Verify Python and regression suite
+        run: |
+          python3 --version
+          python3 -B -m unittest discover -s tests -v
+          python3 -B -m unittest discover -s benchmarks -p 'test*paired*.py' -v
+      - name: Reproduce offline benchmarks
+        run: |
+          python3 -B benchmarks/run.py > /tmp/ergon-basic.json
+          python3 -B benchmarks/compare.py > /tmp/ergon-challenge.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          basic = json.loads(Path('/tmp/ergon-basic.json').read_text())
+          challenge = json.loads(Path('/tmp/ergon-challenge.json').read_text())
+          assert basic['exact_record_matches'] == 18
+          assert challenge['fixture_sha256'] == '2b21255dab0010a84b7c297807fb8dbcf30a3fc46096f46fd8d4d2b10725673e'
+          assert challenge['cases'] == 32
+          assert all(x['intact_records_all'] for x in challenge['summary'].values())
+          print('Benchmark integrity passed; compare platform timings separately.')
+          PY
+          python3 -B benchmarks/verify.py /tmp/ergon-basic.json /tmp/ergon-challenge.json
+      - name: Exercise the documented public API
+        run: |
+          python3 -B - <<'PY'
+          from ergon_context import load_jsonl, verify_record
+          result = load_jsonl('examples/records.jsonl').select_ids(['backup','privacy'], max_bytes=4096)
+          assert result['status'] == 'selected'
+          assert [r['id'] for r in result['records']] == ['backup','privacy']
+          assert all(verify_record(r) for r in result['records'])
+          PY
+      - name: Check bounded synthetic resource fixture
+        run: python3 -B benchmarks/resource_envelope.py --target-bytes 32768 --profile mixed
