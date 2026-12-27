@@ -2,7 +2,7 @@
 
 ![ERGON — select, verify, budget](docs/assets/ergon-banner.svg)
 
-[![Offline CI](https://github.com/engel214/ergon-context-efficiency/actions/workflows/tests.yml/badge.svg)](https://github.com/engel214/ergon-context-efficiency/actions/workflows/tests.yml) · **Python 3.10+** · **MIT** · **No runtime dependencies** · [Português](docs/README-pt-BR.md)
+[![Offline CI](https://github.com/engel214/ergon-context-efficiency/actions/workflows/tests.yml/badge.svg)](https://github.com/engel214/ergon-context-efficiency/actions/workflows/tests.yml) [![macOS](https://github.com/engel214/ergon-context-efficiency/actions/workflows/macos.yml/badge.svg)](https://github.com/engel214/ergon-context-efficiency/actions/workflows/macos.yml) · **Python 3.10+** · **MIT** · **No runtime dependencies** · [Português](docs/README-pt-BR.md)
 
 **Give coding agents the relevant context, not the entire corpus.**
 
@@ -114,4 +114,4 @@ Use `load_jsonl('records.jsonl', root='/trusted/directory')` or the CLI `--root`
 
 Public standalone project v0.6.0 under active development. No external adoption, stars or production use asserted. Roadmap: independent difficult retrieval fixtures, opt-in real-world task quality and token measurement, and storage for larger corpora. Contributions to accuracy, safety and reproducibility are welcome.
 
-[Português](docs/README-pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · MIT license (LICENSE).
+[Português](docs/README-pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE).
