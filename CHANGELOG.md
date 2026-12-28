@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+License changed from MIT to Apache 2.0. Versions already published stay under MIT. The files contributed by Daniel Ramonfaur stay under MIT and are listed in `LICENSES/README.md`.
+
 ## 0.6.0 — 2026-12-22
 - Stable bounded POSIX file reads; reject hardlinks, same-inode changes and unsafe rooted path traversal. Optional trusted-root CLI/API; in-memory retrieval remains portable.
 - Include declared required IDs in exact/bundle responses. Validate the adapter envelope and exact bytes; optional independent expected IDs, preserve optional-match metadata and bound cumulative tokenizer work. Older serialized exact/bundle envelopes need an explicit independent ID list; legacy retrieval and byte fixtures remain unchanged.
