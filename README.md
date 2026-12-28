@@ -110,6 +110,8 @@ Use `load_jsonl('records.jsonl', root='/trusted/directory')` or the CLI `--root`
 
 - [Daniel Ramonfaur (@danielfullsite)](https://github.com/engel214/ergon-context-efficiency/pull/12) contributed the [optional paired report](benchmarks/memora-paired-report.md) for the saved challenge.
 
+- Daniel Ramonfaur also contributed the [optional cross-commit report](benchmarks/memora-cross-commit.md), run by hand to compare two reviewed revisions ([PR #16](https://github.com/engel214/ergon-context-efficiency/pull/16)).
+
 ## Status
 
 Public standalone project v0.6.0 under active development. No external adoption, stars or production use asserted. Roadmap: independent difficult retrieval fixtures, opt-in real-world task quality and token measurement, and storage for larger corpora. Contributions to accuracy, safety and reproducibility are welcome.
