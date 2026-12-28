@@ -19,7 +19,7 @@ The mission of ERGON is useful, auditable local context selection with measurabl
 
 External users can reproduce the public fixtures and submit their own authorized, reproducible cases. Do not send personal data, secrets, private code, or unlicensed corpora. See [contributing](../CONTRIBUTING.md), [security](../SECURITY.md), and [roadmap](ROADMAP.md). Report actual platform-specific performance and limitations. No invented adoption, endorsement, credit savings, or superiority claims.
 
-Maintained by Yan Engel. Development is open under the repository MIT license.
+Maintained by Yan Engel. Development is open under the Apache License 2.0; see `LICENSES/README.md` for the files that stay under MIT.
 
 ## v0.6 compatibility checks
 The regular offline tests cover Linux on Python 3.10/3.12 (`tests.yml`) and macOS Python 3.12 (`macos.yml`), with exact historical benchmark snapshots checked on Linux and macOS. Release commits/tags must agree with source, package metadata, changelog and documented version. Package smoke tests build an isolated wheel using the declared setuptools build dependency, install it without runtime dependencies and invoke the installed CLI outside the checkout. Packaging smoke may use the public build-dependency index; it is separate from the offline selection/regression core and is not run as a scheduled daily dependency fetching job.
