@@ -83,8 +83,10 @@ jobs:
       - name: Write informational summary (no PR write)
         env:
           HEAD_SHA: ${{ inputs.head_sha || github.event.pull_request.head.sha }}
-          OBSERVER_METHOD: ${{ inputs.method || 'ergon_default' }}
+          OBSERVER_METHODS: ${{ inputs.method || 'ergon_default ergon_coverage_0_5' }} # one by hand, both on a pull request
           MEMORA_TELEMETRY: '0'
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/memora-env/bin/python" benchmarks/memora_cross_commit.py "$REPORT_DIR/base.json" "$REPORT_DIR/head.json" --base-sha "$REPORT_BASE" --head-sha "$HEAD_SHA" --method "$OBSERVER_METHOD" >> "$GITHUB_STEP_SUMMARY"
+          for method in $OBSERVER_METHODS; do
+            "$RUNNER_TEMP/memora-env/bin/python" benchmarks/memora_cross_commit.py "$REPORT_DIR/base.json" "$REPORT_DIR/head.json" --base-sha "$REPORT_BASE" --head-sha "$HEAD_SHA" --method "$method" >> "$GITHUB_STEP_SUMMARY"
+          done
